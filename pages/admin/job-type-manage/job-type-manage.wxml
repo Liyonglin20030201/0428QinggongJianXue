@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="add-section">
+    <view class="form-item">
+      <text class="label">新增岗位类型</text>
+      <view class="input-group">
+        <input class="input" type="text" placeholder="请输入岗位类型名称" value="{{newTypeName}}" bindinput="onTypeNameInput"/>
+        <button class="btn-add" bindtap="addJobType">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="type-list">
+    <view class="type-card" wx:for="{{jobTypes}}" wx:key="_id">
+      <view class="type-info">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-count">关联岗位：{{item.jobCount || 0}}个</text>
+      </view>
+      <view class="action-group">
+        <button class="btn-edit" bindtap="editType" data-id="{{item._id}}" data-name="{{item.name}}">编辑</button>
+        <button class="btn-delete" bindtap="deleteType" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{jobTypes.length === 0 && !loading}}">
+      <text>暂无岗位类型</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<view class="edit-modal" wx:if="{{showEditModal}}" catchtouchmove="preventTouchMove">
+  <view class="modal-mask" bindtap="closeEditModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">编辑岗位类型</text>
+    </view>
+    <view class="modal-body">
+      <input class="input" type="text" placeholder="请输入岗位类型名称" value="{{editValue}}" bindinput="onEditValueInput"/>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="closeEditModal">取消</button>
+      <button class="btn-confirm" bindtap="confirmEdit">确认</button>
+    </view>
+  </view>
+</view>

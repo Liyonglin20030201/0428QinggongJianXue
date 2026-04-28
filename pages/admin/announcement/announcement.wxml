@@ -1,0 +1,77 @@
+<view class="container">
+  <view class="publish-section">
+    <view class="section-header">
+      <text class="section-title">发布新公告</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">公告标题</text>
+      <input class="input" type="text" placeholder="请输入公告标题" value="{{formData.title}}" bindinput="onInput" data-field="title" maxlength="50"/>
+      <text class="word-count">{{formData.title ? formData.title.length : 0}}/50</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">公告内容</text>
+      <textarea class="textarea" placeholder="请输入公告内容" value="{{formData.content}}" bindinput="onInput" data-field="content" maxlength="2000"/>
+      <text class="word-count">{{formData.content ? formData.content.length : 0}}/2000</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">公告类型</text>
+      <radio-group bindchange="onTypeChange">
+        <label class="radio-label">
+          <radio value="system" checked="{{formData.type === 'system'}}"/>
+          <text>系统公告</text>
+        </label>
+        <label class="radio-label">
+          <radio value="job" checked="{{formData.type === 'job'}}"/>
+          <text>岗位公告</text>
+        </label>
+        <label class="radio-label">
+          <radio value="urgent" checked="{{formData.type === 'urgent'}}"/>
+          <text>紧急通知</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <button class="btn-publish" bindtap="publishAnnouncement" loading="{{publishing}}">
+      发布公告
+    </button>
+  </view>
+
+  <view class="history-section">
+    <view class="section-header">
+      <text class="section-title">历史公告</text>
+    </view>
+
+    <view class="announcement-list">
+      <view class="announcement-item" wx:for="{{announcements}}" wx:key="_id">
+        <view class="item-header">
+          <view class="title-group">
+            <view class="tag {{item.type}}">{{getTypeText(item.type)}}</view>
+            <text class="title">{{item.title}}</text>
+          </view>
+          <view class="action-group">
+            <button class="btn-edit-mini" bindtap="editAnnouncement" data-id="{{item._id}}" wx:if="{{item.status === 'draft'}}">编辑</button>
+            <button class="btn-delete-mini" bindtap="deleteAnnouncement" data-id="{{item._id}}">删除</button>
+          </view>
+        </view>
+        <view class="item-content">
+          <text class="content">{{item.content}}</text>
+        </view>
+        <view class="item-footer">
+          <text class="publish-time">{{item.createTime}}</text>
+          <text class="status">{{item.status === 'published' ? '已发布' : '草稿'}}</text>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{announcements.length === 0 && !loading}}">
+        <text>暂无公告记录</text>
+      </view>
+
+      <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+    </view>
+  </view>
+</view>

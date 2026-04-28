@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="info">
+        <text class="name">{{userInfo.name || userInfo.employerName || '用工单位'}}</text>
+        <text class="type">用工单位端</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-card">
+    <view class="status-item">
+      <text class="number">{{stats.activeJobs}}</text>
+      <text class="label">进行中岗位</text>
+    </view>
+    <view class="status-item">
+      <text class="number">{{stats.pendingApplications}}</text>
+      <text class="label">待审核申请</text>
+    </view>
+    <view class="status-item">
+      <text class="number">{{stats.totalWorkers}}</text>
+      <text class="label">在岗学生</text>
+    </view>
+  </view>
+
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/employer/job-publish/job-publish">
+      <view class="icon">📝</view>
+      <text class="menu-name">发布岗位</text>
+    </view>
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/employer/job-manage/job-manage">
+      <view class="icon">📋</view>
+      <text class="menu-name">岗位管理</text>
+    </view>
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/employer/application-list/application-list">
+      <view class="icon">👥</view>
+      <text class="menu-name">申请管理</text>
+    </view>
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/employer/work-hours/work-hours">
+      <view class="icon">⏰</view>
+      <text class="menu-name">工时确认</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">待审核申请</text>
+      <text class="card-more" bindtap="navigateTo" data-url="/pages/employer/application-list/application-list">
+        查看全部 >
+      </text>
+    </view>
+    <view class="application-list">
+      <view class="application-item" wx:for="{{recentApplications}}" wx:key="_id">
+        <view class="applicant-info">
+          <text class="student-name">{{item.studentName}}</text>
+          <text class="job-title">{{item.jobTitle}}</text>
+        </view>
+        <text class="apply-time">{{item.createTime}}</text>
+      </view>
+      <view class="empty" wx:if="{{recentApplications.length === 0}}">
+        <text>暂无待审核申请</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="logout-btn" bindtap="logout">退出登录</button>
+</view>

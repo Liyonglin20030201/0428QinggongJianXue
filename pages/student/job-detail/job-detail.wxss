@@ -1,0 +1,153 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.job-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.job-salary {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #e64340;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag {
+  margin-right: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #1AAD19;
+}
+
+.info-list {
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #999;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.job-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.contact-info {
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  font-size: 28rpx;
+  color: #999;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.contact-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-apply {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: linear-gradient(135deg, #1AAD19 0%, #4CAF50 100%);
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.btn-applied, .btn-full {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #f0f0f0;
+  color: #999;
+  font-size: 32rpx;
+  border-radius: 12rpx;
+  border: none;
+}

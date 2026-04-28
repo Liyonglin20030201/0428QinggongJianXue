@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="add-section">
+    <view class="form-item">
+      <text class="label">新增院系</text>
+      <view class="input-group">
+        <input class="input" type="text" placeholder="请输入院系名称" value="{{newDepartmentName}}" bindinput="onDepartmentNameInput"/>
+        <button class="btn-add" bindtap="addDepartment">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="department-list">
+    <view class="department-card" wx:for="{{departments}}" wx:key="_id">
+      <view class="card-header">
+        <text class="department-name">{{item.name}}</text>
+        <view class="action-group">
+          <button class="btn-edit" bindtap="editDepartment" data-id="{{item._id}}" data-name="{{item.name}}">
+            编辑
+          </button>
+          <button class="btn-delete" bindtap="deleteDepartment" data-id="{{item._id}}">
+            删除
+          </button>
+        </view>
+      </view>
+
+      <view class="major-section">
+        <view class="section-header">
+          <text class="section-title">专业列表 ({{item.majors ? item.majors.length : 0}})</text>
+        </view>
+        
+        <view class="major-list">
+          <view class="major-item" wx:for="{{item.majors}}" wx:key="_id" wx:for-item="major">
+            <text class="major-name">{{major.name}}</text>
+            <view class="major-actions">
+              <button class="btn-edit-mini" bindtap="editMajor" data-department-id="{{item._id}}" data-major-id="{{major._id}}" data-major-name="{{major.name}}">
+                编辑
+              </button>
+              <button class="btn-delete-mini" bindtap="deleteMajor" data-department-id="{{item._id}}" data-major-id="{{major._id}}">
+                删除
+              </button>
+            </view>
+          </view>
+        </view>
+
+        <view class="add-major-form" wx:if="{{addingMajorForId === item._id}}">
+          <input class="input" type="text" placeholder="请输入专业名称" value="{{newMajorName}}" bindinput="onMajorNameInput"/>
+          <view class="action-buttons">
+            <button class="btn-cancel" bindtap="cancelAddMajor">取消</button>
+            <button class="btn-confirm" bindtap="confirmAddMajor" data-department-id="{{item._id}}">确认添加</button>
+          </view>
+        </view>
+        
+        <view class="add-major-btn" bindtap="showAddMajor" data-department-id="{{item._id}}" wx:if="{{addingMajorForId !== item._id}}">
+          <text>+ 添加专业</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{departments.length === 0 && !loading}}">
+      <text>暂无院系数据</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<view class="edit-modal" wx:if="{{showEditModal}}" catchtouchmove="preventTouchMove">
+  <view class="modal-mask" bindtap="closeEditModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{editType === 'department' ? '编辑院系' : '编辑专业'}}</text>
+    </view>
+    <view class="modal-body">
+      <input class="input" type="text" placeholder="请输入名称" value="{{editValue}}" bindinput="onEditValueInput"/>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="closeEditModal">取消</button>
+      <button class="btn-confirm" bindtap="confirmEdit">确认</button>
+    </view>
+  </view>
+</view>

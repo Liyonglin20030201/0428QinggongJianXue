@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="content" wx:if="{{!loading && job}}">
+    <view class="card">
+      <view class="job-header">
+        <text class="job-title">{{job.title}}</text>
+        <text class="job-salary">{{job.salary}}元/小时</text>
+      </view>
+      <view class="job-tags">
+        <view class="tag tag-primary">{{job.typeName}}</view>
+        <view class="tag tag-warning" wx:if="{{job.urgent}}">急招</view>
+        <view class="tag tag-default">招聘{{job.totalCount}}人</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">基本信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">用工单位</text>
+          <text class="info-value">{{job.employerName}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">工作地点</text>
+          <text class="info-value">{{job.location}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">招聘人数</text>
+          <text class="info-value">{{job.hiredCount}}/{{job.totalCount}}人</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">工作时间</text>
+          <text class="info-value">{{job.workTime}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">发布时间</text>
+          <text class="info-value">{{job.createTime}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">截止日期</text>
+          <text class="info-value">{{job.deadline}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">岗位职责</view>
+      <view class="job-content">
+        <text>{{job.responsibilities}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">任职要求</view>
+      <view class="job-content">
+        <text>{{job.requirements}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">联系方式</view>
+      <view class="contact-info">
+        <view class="contact-item" wx:if="{{job.contactPerson}}">
+          <text class="contact-label">联系人</text>
+          <text class="contact-value">{{job.contactPerson}}</text>
+        </view>
+        <view class="contact-item" wx:if="{{job.contactPhone}}">
+          <text class="contact-label">联系电话</text>
+          <text class="contact-value">{{job.contactPhone}}</text>
+        </view>
+        <view class="contact-item" wx:if="{{job.contactEmail}}">
+          <text class="contact-label">联系邮箱</text>
+          <text class="contact-value">{{job.contactEmail}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="btn-apply" bindtap="applyJob" 
+              wx:if="{{!hasApplied && job.hiredCount < job.totalCount}}"
+              loading="{{applying}}">
+        立即申请
+      </button>
+      <button class="btn-applied" disabled wx:if="{{hasApplied}}">
+        已申请
+      </button>
+      <button class="btn-full" disabled wx:if="{{!hasApplied && job.hiredCount >= job.totalCount}}">
+        已招满
+      </button>
+    </view>
+  </view>
+</view>
