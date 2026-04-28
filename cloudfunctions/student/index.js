@@ -117,7 +117,7 @@ async function getStats(student) {
 }
 
 async function bindStudent(openid, params) {
-  const { studentId, name, departmentId, departmentName, majorId, majorName, grade, phone, email } = params
+  const { studentId, name, departmentId, departmentName, majorId, majorName, grade, phone, email, skills, experience, introduction } = params
 
   const existingResult = await db.collection('students')
     .where({
@@ -144,6 +144,9 @@ async function bindStudent(openid, params) {
         grade,
         phone,
         email,
+        skills,
+        experience,
+        introduction,
         openid,
         updateTime: db.serverDate()
       }
@@ -167,6 +170,9 @@ async function bindStudent(openid, params) {
       grade,
       phone,
       email,
+      skills,
+      experience,
+      introduction,
       openid,
       status: 'pending',
       createTime: db.serverDate(),
@@ -543,12 +549,13 @@ async function signOut(signInId) {
   const signOutTime = new Date()
   const signInTime = signIn.signInTime
   const diffMs = signOutTime.getTime() - signInTime.getTime()
-  const workHours = Math.round((diffMs / (1000 * 60 * 60)) * 100) / 100
+  const workHours = Math.round((diffMs / (1000 * 60 * 60)) * 10) / 10
 
   await db.collection('sign_in_records').doc(signInId).update({
     data: {
       signOutTime: db.serverDate(),
-      workHours: workHours
+      workHours: workHours,
+      hours: workHours
     }
   })
 
@@ -556,7 +563,8 @@ async function signOut(signInId) {
     success: true,
     message: '签退成功',
     data: {
-      workHours: workHours
+      workHours: workHours,
+      hours: workHours
     }
   }
 }

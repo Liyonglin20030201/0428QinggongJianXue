@@ -12,6 +12,9 @@ Page({
     yearIndex: null,
     phone: '',
     email: '',
+    skills: '',
+    experience: '',
+    introduction: '',
     loading: false,
     isBound: false
   },
@@ -58,6 +61,9 @@ Page({
         studentId: userInfo.studentId || '',
         phone: userInfo.phone || '',
         email: userInfo.email || '',
+        skills: userInfo.skills || '',
+        experience: userInfo.experience || '',
+        introduction: userInfo.introduction || '',
         isBound: true
       });
     }
@@ -100,8 +106,20 @@ Page({
     this.setData({ email: e.detail.value });
   },
 
+  onSkillsInput(e) {
+    this.setData({ skills: e.detail.value });
+  },
+
+  onExperienceInput(e) {
+    this.setData({ experience: e.detail.value });
+  },
+
+  onIntroductionInput(e) {
+    this.setData({ introduction: e.detail.value });
+  },
+
   async submitBind() {
-    const { name, studentId, departmentIndex, majorIndex, yearIndex, phone, email, departments, majors, years } = this.data;
+    const { name, studentId, departmentIndex, majorIndex, yearIndex, phone, email, skills, experience, introduction, departments, majors, years } = this.data;
 
     if (!name.trim()) {
       wx.showToast({ title: '请输入姓名', icon: 'none' });
@@ -143,7 +161,10 @@ Page({
           majorName: majors[majorIndex].name,
           grade: years[yearIndex],
           phone: phone.trim(),
-          email: email.trim()
+          email: email.trim(),
+          skills: skills.trim(),
+          experience: experience.trim(),
+          introduction: introduction.trim()
         }
       });
 
