@@ -1,0 +1,139 @@
+<view class="container">
+  <view class="summary-card">
+    <view class="summary-header">
+      <text class="summary-title">累计收入</text>
+    </view>
+    <view class="summary-content">
+      <text class="total-salary">¥{{totalSalary}}</text>
+      <view class="summary-stats">
+        <view class="stat-item">
+          <text class="stat-number">{{totalHours}}</text>
+          <text class="stat-label">累计工时</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-number">{{settledCount}}</text>
+          <text class="stat-label">已结算</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <picker mode="selector" range="{{months}}" value="{{monthIndex}}" bindchange="onMonthChange">
+      <view class="picker-box">
+        <text class="picker-text">{{currentMonth || '选择月份'}}</text>
+        <icon type="arrow" size="16" color="#999"></icon>
+      </view>
+    </picker>
+  </view>
+
+  <view class="salary-list">
+    <view class="salary-card" wx:for="{{salaryRecords}}" wx:key="_id">
+      <view class="card-header">
+        <view class="job-info">
+          <text class="job-title">{{item.jobTitle}}</text>
+          <text class="employer">{{item.employerName}}</text>
+        </view>
+        <view class="status {{item.status}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <text class="info-label">工作月份</text>
+          <text class="info-value">{{item.month}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工作工时</text>
+          <text class="info-value">{{item.totalHours}}小时</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工资标准</text>
+          <text class="info-value">{{item.salary}}元/小时</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <view class="salary-info">
+          <text class="salary-label">应发工资</text>
+          <text class="salary-amount">¥{{item.totalSalary}}</text>
+        </view>
+        <view class="detail-link" bindtap="viewDetail" data-id="{{item._id}}">
+          <text>查看明细</text>
+          <icon type="arrow" size="14" color="#1AAD19"></icon>
+        </view>
+      </view>
+
+      <view class="remark" wx:if="{{item.remark}}">
+        <text class="remark-label">备注：</text>
+        <text class="remark-text">{{item.remark}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{salaryRecords.length === 0 && !loading}}">
+      <text>暂无工资记录</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<view class="detail-modal" wx:if="{{showDetail}}" catchtouchmove="preventTouchMove">
+  <view class="modal-mask" bindtap="closeDetail"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">工资明细</text>
+      <icon type="cancel" size="24" color="#999" bindtap="closeDetail"></icon>
+    </view>
+    
+    <view class="modal-body" wx:if="{{selectedDetail}}">
+      <view class="detail-item">
+        <text class="detail-label">岗位名称</text>
+        <text class="detail-value">{{selectedDetail.jobTitle}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">用工单位</text>
+        <text class="detail-value">{{selectedDetail.employerName}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">结算月份</text>
+        <text class="detail-value">{{selectedDetail.month}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">工作工时</text>
+        <text class="detail-value">{{selectedDetail.totalHours}}小时</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">工资标准</text>
+        <text class="detail-value">{{selectedDetail.salary}}元/小时</text>
+      </view>
+      <view class="detail-item total">
+        <text class="detail-label">应发工资</text>
+        <text class="detail-value total-amount">¥{{selectedDetail.totalSalary}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{selectedDetail.remark}}">
+        <text class="detail-label">备注</text>
+        <text class="detail-value">{{selectedDetail.remark}}</text>
+      </view>
+
+      <view class="work-days-list" wx:if="{{selectedDetail.workDays && selectedDetail.workDays.length > 0}}">
+        <view class="list-header">
+          <text class="header-title">每日明细</text>
+        </view>
+        <view class="day-item" wx:for="{{selectedDetail.workDays}}" wx:key="date" wx:for-index="dayIndex">
+          <view class="day-date">{{item.date}}</view>
+          <view class="day-hours">
+            <text>{{item.hours}}小时</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="btn-close" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+</view>

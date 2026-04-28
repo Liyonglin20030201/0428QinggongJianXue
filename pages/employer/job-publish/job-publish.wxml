@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="card">
+    <view class="form-header">
+      <text class="title">{{isEdit ? '编辑岗位' : '发布新岗位'}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">岗位名称</text>
+      <input class="input" type="text" placeholder="请输入岗位名称" value="{{formData.title}}" bindinput="onInput" data-field="title"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">岗位类型</text>
+      <picker mode="selector" range="{{jobTypes}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker {{typeIndex !== null ? 'selected' : ''}}">
+          {{typeIndex !== null ? jobTypes[typeIndex].name : '请选择岗位类型'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">招聘人数</text>
+      <input class="input" type="number" placeholder="请输入招聘人数" value="{{formData.totalCount}}" bindinput="onInput" data-field="totalCount"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">工资标准</text>
+      <view class="input-with-unit">
+        <input class="input" type="number" placeholder="请输入工资标准" value="{{formData.salary}}" bindinput="onInput" data-field="salary"/>
+        <text class="unit">元/小时</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">工作地点</text>
+      <input class="input" type="text" placeholder="请输入工作地点" value="{{formData.location}}" bindinput="onInput" data-field="location"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">工作时间</text>
+      <input class="input" type="text" placeholder="如：每周一至周五 14:00-18:00" value="{{formData.workTime}}" bindinput="onInput" data-field="workTime"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">截止日期</text>
+      <picker mode="date" value="{{formData.deadline}}" bindchange="onDeadlineChange">
+        <view class="picker {{formData.deadline ? 'selected' : ''}}">
+          {{formData.deadline || '请选择截止日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item checkbox-item">
+      <checkbox-group bindchange="onUrgentChange">
+        <label class="checkbox-label">
+          <checkbox value="urgent" checked="{{formData.urgent}}"/>
+          <text>急招岗位</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">岗位职责</text>
+      <textarea class="textarea" placeholder="请详细描述岗位职责" value="{{formData.responsibilities}}" bindinput="onInput" data-field="responsibilities" maxlength="1000"/>
+      <text class="word-count">{{formData.responsibilities ? formData.responsibilities.length : 0}}/1000</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label required">任职要求</text>
+      <textarea class="textarea" placeholder="请描述岗位任职要求" value="{{formData.requirements}}" bindinput="onInput" data-field="requirements" maxlength="1000"/>
+      <text class="word-count">{{formData.requirements ? formData.requirements.length : 0}}/1000</text>
+    </view>
+
+    <view class="form-section">
+      <text class="section-title">联系方式</text>
+      <view class="form-item">
+        <text class="label">联系人</text>
+        <input class="input" type="text" placeholder="请输入联系人姓名" value="{{formData.contactPerson}}" bindinput="onInput" data-field="contactPerson"/>
+      </view>
+      <view class="form-item">
+        <text class="label">联系电话</text>
+        <input class="input" type="number" placeholder="请输入联系电话" value="{{formData.contactPhone}}" bindinput="onInput" data-field="contactPhone"/>
+      </view>
+      <view class="form-item">
+        <text class="label">联系邮箱</text>
+        <input class="input" type="text" placeholder="请输入联系邮箱" value="{{formData.contactEmail}}" bindinput="onInput" data-field="contactEmail"/>
+      </view>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="submitJob" loading="{{loading}}">
+        {{isEdit ? '保存修改' : '发布岗位'}}
+      </button>
+    </view>
+  </view>
+</view>

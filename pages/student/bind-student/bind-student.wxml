@@ -1,0 +1,79 @@
+<view class="container">
+  <view class="card">
+    <view class="form-header">
+      <text class="title">学号绑定</text>
+      <text class="subtitle">请绑定您的学号以使用系统功能</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">姓名</text>
+      <input class="input" type="text" placeholder="请输入真实姓名" value="{{name}}" bindinput="onNameInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">学号</text>
+      <input class="input" type="text" placeholder="请输入学号" value="{{studentId}}" bindinput="onStudentIdInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">所在院系</text>
+      <picker mode="selector" range="{{departments}}" range-key="name" value="{{departmentIndex}}" bindchange="onDepartmentChange">
+        <view class="picker {{departmentIndex !== null ? 'selected' : ''}}">
+          {{departmentIndex !== null ? departments[departmentIndex].name : '请选择院系'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">专业</text>
+      <picker mode="selector" range="{{majors}}" range-key="name" value="{{majorIndex}}" bindchange="onMajorChange" disabled="{{departmentIndex === null}}">
+        <view class="picker {{majorIndex !== null ? 'selected' : ''}}">
+          {{majorIndex !== null ? majors[majorIndex].name : '请先选择院系'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">入学年份</text>
+      <picker mode="selector" range="{{years}}" value="{{yearIndex}}" bindchange="onYearChange">
+        <view class="picker {{yearIndex !== null ? 'selected' : ''}}">
+          {{yearIndex !== null ? years[yearIndex] : '请选择入学年份'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入联系电话" value="{{phone}}" bindinput="onPhoneInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">邮箱</text>
+      <input class="input" type="text" placeholder="请输入邮箱地址" value="{{email}}" bindinput="onEmailInput"/>
+    </view>
+
+    <view class="section-divider"></view>
+
+    <view class="form-item">
+      <text class="label">技能与特长</text>
+      <textarea class="textarea" placeholder="请描述您的技能与特长（如：熟练使用Office办公软件、英语能力等）" value="{{skills}}" bindinput="onSkillsInput" maxlength="500"/>
+      <text class="word-count">{{skills ? skills.length : 0}}/500</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">实践经历</text>
+      <textarea class="textarea" placeholder="请描述您的社会实践或工作经历" value="{{experience}}" bindinput="onExperienceInput" maxlength="500"/>
+      <text class="word-count">{{experience ? experience.length : 0}}/500</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">个人简介</text>
+      <textarea class="textarea" placeholder="请简单介绍一下自己" value="{{introduction}}" bindinput="onIntroductionInput" maxlength="300"/>
+      <text class="word-count">{{introduction ? introduction.length : 0}}/300</text>
+    </view>
+
+    <button class="submit-btn" bindtap="submitBind" loading="{{loading}}">
+      {{isBound ? '更新信息' : '确认绑定'}}
+    </button>
+  </view>
+</view>

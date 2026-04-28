@@ -1,0 +1,9 @@
+{
+  "name": "employer",
+  "version": "1.0.0",
+  "description": "用工单位端业务逻辑云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

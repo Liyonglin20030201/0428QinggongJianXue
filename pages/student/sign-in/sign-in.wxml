@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="active-job" wx:if="{{activeJob}}">
+    <view class="job-card">
+      <view class="job-header">
+        <text class="job-title">{{activeJob.jobTitle}}</text>
+        <view class="status working">工作中</view>
+      </view>
+      <view class="job-info">
+        <view class="info-row">
+          <text class="info-label">用工单位：</text>
+          <text class="info-value">{{activeJob.employerName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工作地点：</text>
+          <text class="info-value">{{activeJob.location}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="sign-section">
+      <view class="sign-status" wx:if="{{!isSignedIn}}">
+        <text class="status-text">今日尚未签到</text>
+        <button class="btn-sign-in" bindtap="handleSignIn" loading="{{signing}}">
+          签到
+        </button>
+      </view>
+
+      <view class="sign-status signed" wx:if="{{isSignedIn}}">
+        <view class="signed-icon">✓</view>
+        <text class="status-text">今日已签到</text>
+        <text class="sign-time">签到时间：{{todaySignIn.signInTime}}</text>
+        <button class="btn-sign-out" bindtap="handleSignOut" loading="{{signing}}" wx:if="{{!todaySignIn.signOutTime}}">
+          签退
+        </button>
+        <view class="work-hours" wx:if="{{todaySignIn.signOutTime}}">
+          <text>今日工作时长：{{todaySignIn.workHours}}小时</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="no-active-job" wx:if="{{!activeJob}}">
+    <text class="tip">暂无进行中的工作</text>
+  </view>
+
+  <view class="history-section">
+    <view class="section-header">
+      <text class="section-title">历史签到记录</text>
+    </view>
+
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyRecords}}" wx:key="_id">
+        <view class="history-header">
+          <text class="job-name">{{item.jobTitle}}</text>
+          <text class="date">{{item.date}}</text>
+        </view>
+        <view class="history-body">
+          <view class="time-item">
+            <text class="time-label">签到</text>
+            <text class="time-value">{{item.signInTime || '--:--'}}</text>
+          </view>
+          <view class="time-divider"></view>
+          <view class="time-item">
+            <text class="time-label">签退</text>
+            <text class="time-value">{{item.signOutTime || '--:--'}}</text>
+          </view>
+          <view class="hours-item">
+            <text class="hours-label">工时</text>
+            <text class="hours-value">{{item.workHours || 0}}小时</text>
+          </view>
+        </view>
+        <view class="status-badge {{item.status}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{historyRecords.length === 0 && !loading}}">
+        <text>暂无签到记录</text>
+      </view>
+
+      <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+    </view>
+  </view>
+</view>

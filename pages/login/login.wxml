@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="login-header">
+    <image class="logo" src="{{logoUrl}}" mode="aspectFit"></image>
+    <text class="title">校园勤工俭学系统</text>
+    <text class="subtitle">Campus Work-Study System</text>
+  </view>
+
+  <view class="login-content">
+    <view class="user-type-selector">
+      <view class="type-item {{currentType === 'student' ? 'active' : ''}}" bindtap="selectType" data-type="student">
+        <view class="type-icon">🎓</view>
+        <text class="type-name">学生端</text>
+      </view>
+      <view class="type-item {{currentType === 'employer' ? 'active' : ''}}" bindtap="selectType" data-type="employer">
+        <view class="type-icon">🏢</view>
+        <text class="type-name">用工单位</text>
+      </view>
+      <view class="type-item {{currentType === 'admin' ? 'active' : ''}}" bindtap="selectType" data-type="admin">
+        <view class="type-icon">⚙️</view>
+        <text class="type-name">管理员</text>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-item" wx:if="{{currentType === 'student'}}">
+        <text class="label">学号</text>
+        <input class="input" type="text" placeholder="请输入学号" value="{{studentId}}" bindinput="onStudentIdInput"/>
+      </view>
+      <view class="form-item" wx:if="{{currentType === 'employer'}}">
+        <text class="label">单位编号</text>
+        <input class="input" type="text" placeholder="请输入单位编号" value="{{employerId}}" bindinput="onEmployerIdInput"/>
+      </view>
+      <view class="form-item" wx:if="{{currentType === 'admin'}}">
+        <text class="label">管理员账号</text>
+        <input class="input" type="text" placeholder="请输入管理员账号" value="{{adminAccount}}" bindinput="onAdminAccountInput"/>
+      </view>
+      <view class="form-item">
+        <text class="label">密码</text>
+        <input class="input" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput"/>
+      </view>
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+      登录
+    </button>
+
+    <view class="tip">
+      <text>首次使用请联系管理员开通账号</text>
+    </view>
+  </view>
+</view>

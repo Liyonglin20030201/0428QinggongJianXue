@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="filter-section">
+    <view class="filter-header">
+      <text class="filter-title">岗位类型</text>
+      <text class="filter-reset" bindtap="resetFilter">重置</text>
+    </view>
+    <view class="type-list">
+      <view class="type-item {{selectedTypeIndex === index ? 'active' : ''}}" 
+            wx:for="{{jobTypes}}" wx:key="_id"
+            bindtap="selectType" data-index="{{index}}">
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <view class="search-section">
+    <view class="search-box">
+      <icon type="search" size="32" color="#999"></icon>
+      <input class="search-input" placeholder="搜索岗位名称" value="{{keyword}}" 
+             bindinput="onKeywordInput" confirm-type="search" bindconfirm="searchJobs"/>
+    </view>
+  </view>
+
+  <view class="job-list">
+    <view class="job-card" wx:for="{{jobs}}" wx:key="_id" bindtap="viewJobDetail" data-id="{{item._id}}">
+      <view class="job-header">
+        <text class="job-title">{{item.title}}</text>
+        <text class="job-salary">{{item.salary}}元/小时</text>
+      </view>
+      <view class="job-info">
+        <view class="info-item">
+          <text class="info-label">用工单位：</text>
+          <text class="info-value">{{item.employerName}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">工作地点：</text>
+          <text class="info-value">{{item.location}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">招聘人数：</text>
+          <text class="info-value">{{item.hiredCount}}/{{item.totalCount}}人</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">工作时间：</text>
+          <text class="info-value">{{item.workTime}}</text>
+        </view>
+      </view>
+      <view class="job-tags">
+        <view class="tag tag-primary">{{item.typeName}}</view>
+        <view class="tag tag-default" wx:if="{{item.urgent}}">急招</view>
+      </view>
+      <view class="job-footer">
+        <text class="publish-time">发布于 {{item.createTime}}</text>
+        <text class="view-detail">查看详情 ></text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{jobs.length === 0 && !loading}}">
+      <text>暂无相关岗位</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="load-more" wx:if="{{hasMore && !loading}}" bindtap="loadMore">
+      <text>加载更多</text>
+    </view>
+  </view>
+</view>
