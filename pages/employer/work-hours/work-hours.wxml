@@ -1,0 +1,137 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待确认
+    </view>
+    <view class="tab-item {{currentTab === 'confirmed' ? 'active' : ''}}" bindtap="switchTab" data-tab="confirmed">
+      已确认
+    </view>
+    <view class="tab-item {{currentTab === 'settled' ? 'active' : ''}}" bindtap="switchTab" data-tab="settled">
+      已结算
+    </view>
+  </view>
+
+  <view class="work-hours-list">
+    <view class="group" wx:for="{{groups}}" wx:key="jobId">
+      <view class="group-header">
+        <text class="job-title">{{item.jobTitle}}</text>
+        <text class="student-count">{{item.studentCount}}人</text>
+      </view>
+      
+      <view class="student-list">
+        <view class="student-item" wx:for="{{item.students}}" wx:key="studentId" wx:for-item="student">
+          <view class="student-info">
+            <image class="avatar" src="{{student.studentAvatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+            <view class="info">
+              <text class="student-name">{{student.studentName}}</text>
+              <text class="student-id">{{student.studentId}}</text>
+            </view>
+          </view>
+          
+          <view class="hours-summary">
+            <text class="label">本月工时</text>
+            <text class="hours">{{student.totalHours}}小时</text>
+            <text class="salary">¥{{student.totalSalary}}</text>
+          </view>
+
+          <view class="action-buttons" wx:if="{{currentTab === 'pending' || currentTab === 'confirmed'}}">
+            <button class="btn-detail" bindtap="viewDetail" data-job-id="{{item.jobId}}" data-student-id="{{student.studentId}}">
+              查看明细
+            </button>
+            <button class="btn-confirm" bindtap="confirmHours" data-job-id="{{item.jobId}}" data-student-id="{{student.studentId}}" wx:if="{{currentTab === 'pending'}}">
+              确认工时
+            </button>
+          </view>
+
+          <view class="status-badge {{student.status}}" wx:if="{{currentTab === 'confirmed' || currentTab === 'settled'}}">
+            {{getStatusText(student.status)}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{groups.length === 0 && !loading}}">
+      <text>暂无工时记录</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <view class="settle-section" wx:if="{{currentTab === 'confirmed' && confirmedCount > 0}}">
+    <view class="settle-summary">
+      <text class="label">本月已确认工时</text>
+      <text class="total-hours">{{confirmedTotalHours}}小时</text>
+      <text class="total-salary">合计：¥{{confirmedTotalSalary}}</text>
+    </view>
+    <button class="btn-settle" bindtap="submitSettlement" loading="{{settling}}">
+      提交工资结算
+    </button>
+  </view>
+</view>
+
+<view class="detail-modal" wx:if="{{showDetail}}" catchtouchmove="preventTouchMove">
+  <view class="modal-mask" bindtap="closeDetail"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">{{currentStudent.studentName}} - 工时明细</text>
+      <icon type="cancel" size="24" color="#999" bindtap="closeDetail"></icon>
+    </view>
+    
+    <view class="modal-body">
+      <view class="summary-info">
+        <view class="info-item">
+          <text class="label">岗位</text>
+          <text class="value">{{currentJob.jobTitle}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">工资标准</text>
+          <text class="value">{{currentJob.salary}}元/小时</text>
+        </view>
+        <view class="info-item">
+          <text class="label">总工时</text>
+          <text class="value highlight">{{currentStudent.totalHours}}小时</text>
+        </view>
+        <view class="info-item">
+          <text class="label">总工资</text>
+          <text class="value highlight">¥{{currentStudent.totalSalary}}</text>
+        </view>
+      </view>
+
+      <view class="days-list">
+        <view class="list-header">
+          <text class="header-title">每日明细</text>
+        </view>
+        <view class="day-item" wx:for="{{currentStudent.days}}" wx:key="date" wx:for-item="day">
+          <view class="day-date">{{day.date}}</view>
+          <view class="day-times">
+            <text class="time-label">签到</text>
+            <text class="time-value">{{day.signInTime || '--:--'}}</text>
+          </view>
+          <view class="day-times">
+            <text class="time-label">签退</text>
+            <text class="time-value">{{day.signOutTime || '--:--'}}</text>
+          </view>
+          <view class="day-hours">
+            <text class="hours-label">工时</text>
+            <text class="hours-value">{{day.hours || 0}}小时</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="remark-section" wx:if="{{currentTab === 'pending'}}">
+        <text class="remark-label">备注</text>
+        <textarea class="remark-input" placeholder="输入备注信息（选填）" value="{{remark}}" bindinput="onRemarkInput" maxlength="200"/>
+      </view>
+    </view>
+
+    <view class="modal-footer" wx:if="{{currentTab === 'pending'}}">
+      <button class="btn-close" bindtap="closeDetail">关闭</button>
+      <button class="btn-confirm-hours" bindtap="confirmHoursFromDetail">确认工时</button>
+    </view>
+    <view class="modal-footer" wx:else>
+      <button class="btn-close-full" bindtap="closeDetail">关闭</button>
+    </view>
+  </view>
+</view>

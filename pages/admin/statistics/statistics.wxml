@@ -1,0 +1,155 @@
+<view class="container">
+  <view class="overview-section">
+    <view class="section-header">
+      <text class="section-title">总体数据</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="icon icon-student">👨‍🎓</view>
+        <view class="info">
+          <text class="number">{{overview.totalStudents}}</text>
+          <text class="label">注册学生</text>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="icon icon-employer">🏢</view>
+        <view class="info">
+          <text class="number">{{overview.totalEmployers}}</text>
+          <text class="label">用工单位</text>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="icon icon-job">💼</view>
+        <view class="info">
+          <text class="number">{{overview.totalJobs}}</text>
+          <text class="label">发布岗位</text>
+        </view>
+      </view>
+      <view class="stat-card">
+        <view class="icon icon-application">📝</view>
+        <view class="info">
+          <text class="number">{{overview.totalApplications}}</text>
+          <text class="label">申请记录</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">岗位统计</text>
+    </view>
+    <view class="card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="item-label">进行中</text>
+          <text class="item-number highlight">{{jobStats.active}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">已下架</text>
+          <text class="item-number">{{jobStats.closed}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">急招岗位</text>
+          <text class="item-number warning">{{jobStats.urgent}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">申请统计</text>
+    </view>
+    <view class="card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="item-label">待审核</text>
+          <text class="item-number warning">{{applicationStats.pending}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">已录用</text>
+          <text class="item-number highlight">{{applicationStats.accepted}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">已拒绝</text>
+          <text class="item-number danger">{{applicationStats.rejected}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">工时与工资</text>
+    </view>
+    <view class="card">
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="item-label">本月工时</text>
+          <text class="item-number highlight">{{workHoursStats.currentMonthHours}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">本月工资</text>
+          <text class="item-number danger">¥{{workHoursStats.currentMonthSalary}}</text>
+        </view>
+      </view>
+      <view class="divider"></view>
+      <view class="stats-row">
+        <view class="stats-item">
+          <text class="item-label">累计工时</text>
+          <text class="item-number">{{workHoursStats.totalHours}}</text>
+        </view>
+        <view class="stats-divider"></view>
+        <view class="stats-item">
+          <text class="item-label">累计工资</text>
+          <text class="item-number">¥{{workHoursStats.totalSalary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门岗位类型</text>
+    </view>
+    <view class="card">
+      <view class="type-list">
+        <view class="type-item" wx:for="{{popularJobTypes}}" wx:key="_id">
+          <view class="type-info">
+            <text class="rank">{{index + 1}}</text>
+            <text class="type-name">{{item.name}}</text>
+          </view>
+          <view class="type-stats">
+            <text class="count">{{item.jobCount}}个岗位</text>
+            <text class="applications">{{item.applicationCount}}次申请</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最近活动</text>
+    </view>
+    <view class="card">
+      <view class="activity-list">
+        <view class="activity-item" wx:for="{{recentActivities}}" wx:key="_id">
+          <view class="activity-icon {{item.type}}">
+            {{getActivityIcon(item.type)}}
+          </view>
+          <view class="activity-content">
+            <text class="activity-title">{{item.title}}</text>
+            <text class="activity-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

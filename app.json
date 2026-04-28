@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/student/index/index",
+    "pages/student/bind-student/bind-student",
+    "pages/student/resume/resume",
+    "pages/student/job-list/job-list",
+    "pages/student/job-detail/job-detail",
+    "pages/student/my-applications/my-applications",
+    "pages/student/sign-in/sign-in",
+    "pages/student/my-salary/my-salary",
+    "pages/employer/index/index",
+    "pages/employer/job-publish/job-publish",
+    "pages/employer/job-manage/job-manage",
+    "pages/employer/application-list/application-list",
+    "pages/employer/work-hours/work-hours",
+    "pages/admin/index/index",
+    "pages/admin/department-manage/department-manage",
+    "pages/admin/account-audit/account-audit",
+    "pages/admin/job-type-manage/job-type-manage",
+    "pages/admin/announcement/announcement",
+    "pages/admin/statistics/statistics"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1AAD19",
+    "navigationBarTitleText": "校园勤工俭学系统",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

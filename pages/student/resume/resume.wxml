@@ -1,0 +1,106 @@
+<view class="container">
+  <view class="card">
+    <view class="form-header">
+      <text class="title">个人简历</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="info-row">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{resume.name || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">学号</text>
+        <text class="info-value">{{resume.studentId || '未填写'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">院系</text>
+        <text class="info-value">{{resume.departmentName || '未选择'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">专业</text>
+        <text class="info-value">{{resume.majorName || '未选择'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">年级</text>
+        <text class="info-value">{{resume.grade || '未选择'}}</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="form-item">
+      <text class="label">性别</text>
+      <view class="radio-group">
+        <radio-group bindchange="onGenderChange">
+          <radio value="male" checked="{{resume.gender === 'male'}}">男</radio>
+          <radio value="female" checked="{{resume.gender === 'female'}}">女</radio>
+        </radio-group>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">出生日期</text>
+      <picker mode="date" value="{{resume.birthday}}" bindchange="onBirthdayChange">
+        <view class="picker {{resume.birthday ? 'selected' : ''}}">
+          {{resume.birthday || '请选择出生日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">政治面貌</text>
+      <picker mode="selector" range="{{politicalStatus}}" value="{{politicalIndex}}" bindchange="onPoliticalChange">
+        <view class="picker {{politicalIndex !== null ? 'selected' : ''}}">
+          {{politicalIndex !== null ? politicalStatus[politicalIndex] : '请选择'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input class="input" type="number" placeholder="请输入联系电话" value="{{resume.phone}}" bindinput="onPhoneInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">电子邮箱</text>
+      <input class="input" type="text" placeholder="请输入邮箱" value="{{resume.email}}" bindinput="onEmailInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">家庭住址</text>
+      <input class="input" type="text" placeholder="请输入家庭住址" value="{{resume.address}}" bindinput="onAddressInput"/>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="section">
+      <view class="section-title">技能与特长</view>
+      <view class="form-item">
+        <textarea class="textarea" placeholder="请描述您的技能与特长（如：熟练使用Office办公软件、英语能力等）" value="{{resume.skills}}" bindinput="onSkillsInput" maxlength="500"/>
+        <text class="word-count">{{resume.skills ? resume.skills.length : 0}}/500</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">社会实践经历</view>
+      <view class="form-item">
+        <textarea class="textarea" placeholder="请描述您的社会实践或工作经历" value="{{resume.experience}}" bindinput="onExperienceInput" maxlength="500"/>
+        <text class="word-count">{{resume.experience ? resume.experience.length : 0}}/500</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">自我介绍</view>
+      <view class="form-item">
+        <textarea class="textarea" placeholder="请简单介绍一下自己" value="{{resume.introduction}}" bindinput="onIntroductionInput" maxlength="300"/>
+        <text class="word-count">{{resume.introduction ? resume.introduction.length : 0}}/300</text>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="saveResume" loading="{{loading}}">
+      保存简历
+    </button>
+  </view>
+</view>

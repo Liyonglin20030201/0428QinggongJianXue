@@ -1,0 +1,112 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待审核
+    </view>
+    <view class="tab-item {{currentTab === 'approved' ? 'active' : ''}}" bindtap="switchTab" data-tab="approved">
+      已通过
+    </view>
+    <view class="tab-item {{currentTab === 'rejected' ? 'active' : ''}}" bindtap="switchTab" data-tab="rejected">
+      已拒绝
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <picker mode="selector" range="{{userTypes}}" value="{{userTypeIndex}}" bindchange="onUserTypeChange">
+      <view class="picker-box">
+        <text class="picker-text">{{userTypeIndex !== null ? userTypes[userTypeIndex] : '全部类型'}}</text>
+        <icon type="arrow" size="16" color="#999"></icon>
+      </view>
+    </picker>
+  </view>
+
+  <view class="audit-list">
+    <view class="audit-card" wx:for="{{auditList}}" wx:key="_id">
+      <view class="card-header">
+        <view class="user-info">
+          <image class="avatar" src="{{item.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+          <view class="info">
+            <text class="user-name">{{item.name}}</text>
+            <view class="user-tags">
+              <view class="tag tag-default">{{item.userType === 'student' ? '学生' : '用工单位'}}</view>
+              <view class="tag tag-primary" wx:if="{{item.status === 'pending'}}">待审核</view>
+              <view class="tag tag-primary" wx:if="{{item.status === 'approved'}}">已通过</view>
+              <view class="tag tag-danger" wx:if="{{item.status === 'rejected'}}">已拒绝</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row" wx:if="{{item.userType === 'student'}}">
+          <text class="info-label">学号：</text>
+          <text class="info-value">{{item.studentId}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.userType === 'student'}}">
+          <text class="info-label">院系：</text>
+          <text class="info-value">{{item.departmentName}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.userType === 'student'}}">
+          <text class="info-label">专业：</text>
+          <text class="info-value">{{item.majorName}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.userType === 'employer'}}">
+          <text class="info-label">单位编号：</text>
+          <text class="info-value">{{item.employerId}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.userType === 'employer'}}">
+          <text class="info-label">单位类型：</text>
+          <text class="info-value">{{item.employerType}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">联系电话：</text>
+          <text class="info-value">{{item.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">申请时间：</text>
+          <text class="info-value">{{item.createTime}}</text>
+        </view>
+      </view>
+
+      <view class="card-footer" wx:if="{{item.status === 'pending'}}">
+        <view class="action-group">
+          <button class="btn-action btn-reject" bindtap="handleReject" data-id="{{item._id}}">
+            拒绝
+          </button>
+          <button class="btn-action btn-approve" bindtap="handleApprove" data-id="{{item._id}}">
+            通过
+          </button>
+        </view>
+      </view>
+
+      <view class="reject-reason" wx:if="{{item.status === 'rejected' && item.rejectReason}}">
+        <text class="reason-label">拒绝原因：</text>
+        <text class="reason-text">{{item.rejectReason}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{auditList.length === 0 && !loading}}">
+      <text>暂无审核记录</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<view class="reject-modal" wx:if="{{showRejectModal}}" catchtouchmove="preventTouchMove">
+  <view class="modal-mask" bindtap="closeRejectModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">拒绝申请</text>
+    </view>
+    <view class="modal-body">
+      <textarea class="reject-input" placeholder="请输入拒绝原因（选填）" value="{{rejectReason}}" bindinput="onRejectReasonInput" maxlength="200"/>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="closeRejectModal">取消</button>
+      <button class="btn-confirm" bindtap="confirmReject">确认拒绝</button>
+    </view>
+  </view>
+</view>

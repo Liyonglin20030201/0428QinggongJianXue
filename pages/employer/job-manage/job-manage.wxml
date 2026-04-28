@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'active' ? 'active' : ''}}" bindtap="switchTab" data-tab="active">
+      进行中
+    </view>
+    <view class="tab-item {{currentTab === 'closed' ? 'active' : ''}}" bindtap="switchTab" data-tab="closed">
+      已下架
+    </view>
+  </view>
+
+  <view class="job-list">
+    <view class="job-card" wx:for="{{jobs}}" wx:key="_id">
+      <view class="card-header">
+        <view class="job-info">
+          <text class="job-title">{{item.title}}</text>
+          <text class="salary">{{item.salary}}元/小时</text>
+        </view>
+        <view class="status {{item.status}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <text class="info-label">岗位类型：</text>
+          <text class="info-value">{{item.typeName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工作地点：</text>
+          <text class="info-value">{{item.location}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">招聘进度：</text>
+          <text class="info-value highlight">{{item.hiredCount}}/{{item.totalCount}}人</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工作时间：</text>
+          <text class="info-value">{{item.workTime}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">发布时间：</text>
+          <text class="info-value">{{item.createTime}}</text>
+        </view>
+      </view>
+
+      <view class="job-tags" wx:if="{{item.urgent}}">
+        <view class="tag tag-warning">急招</view>
+      </view>
+
+      <view class="card-footer">
+        <view class="action-group">
+          <button class="btn-action btn-edit" bindtap="editJob" data-id="{{item._id}}">
+            编辑
+          </button>
+          <button class="btn-action btn-view-apply" bindtap="viewApplications" data-id="{{item._id}}">
+            查看申请
+          </button>
+          <button class="btn-action btn-close" bindtap="closeJob" data-id="{{item._id}}" wx:if="{{item.status === 'active'}}">
+            下架
+          </button>
+          <button class="btn-action btn-republish" bindtap="republishJob" data-id="{{item._id}}" wx:if="{{item.status === 'closed'}}">
+            重新发布
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{jobs.length === 0 && !loading}}">
+      <text>暂无岗位</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

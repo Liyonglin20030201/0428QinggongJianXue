@@ -1,0 +1,9 @@
+{
+  "name": "job",
+  "version": "1.0.0",
+  "description": "岗位相关业务逻辑云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

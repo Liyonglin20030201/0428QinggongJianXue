@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      全部
+    </view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待审核
+    </view>
+    <view class="tab-item {{currentTab === 'accepted' ? 'active' : ''}}" bindtap="switchTab" data-tab="accepted">
+      已录用
+    </view>
+    <view class="tab-item {{currentTab === 'rejected' ? 'active' : ''}}" bindtap="switchTab" data-tab="rejected">
+      已拒绝
+    </view>
+  </view>
+
+  <view class="application-list">
+    <view class="application-card" wx:for="{{applications}}" wx:key="_id">
+      <view class="card-header">
+        <view class="job-info">
+          <text class="job-title">{{item.jobTitle}}</text>
+          <text class="salary">{{item.salary}}元/小时</text>
+        </view>
+        <view class="status {{item.status}}">
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <text class="info-label">用工单位：</text>
+          <text class="info-value">{{item.employerName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">工作地点：</text>
+          <text class="info-value">{{item.location}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">申请时间：</text>
+          <text class="info-value">{{item.createTime}}</text>
+        </view>
+      </view>
+
+      <view class="card-footer" wx:if="{{item.status === 'accepted'}}">
+        <button class="btn-view-detail" bindtap="viewJobDetail" data-id="{{item.jobId}}">
+          查看岗位
+        </button>
+        <button class="btn-sign-in" bindtap="goToSignIn" data-application-id="{{item._id}}" wx:if="{{item.isWorking}}">
+          签到
+        </button>
+      </view>
+
+      <view class="reject-reason" wx:if="{{item.status === 'rejected' && item.rejectReason}}">
+        <text class="reason-label">拒绝原因：</text>
+        <text class="reason-text">{{item.rejectReason}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{applications.length === 0 && !loading}}">
+      <text>暂无申请记录</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
